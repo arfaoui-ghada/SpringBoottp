@@ -24,8 +24,7 @@ public class ReservationServices implements IReservationServices {
 
     @Override
     public Reservation getReservation(Long id) {
-        return reservationRepository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Reservation not found"));
+        return reservationRepository.findById(id).orElseThrow(() -> new EntityNotFoundException("Reservation not found"));
     }
 
     @Override

@@ -32,10 +32,11 @@ public class Vehicule {
     @JsonBackReference
     @ManyToOne
     Agence agence;
-    @ManyToMany
+    @ManyToMany(cascade = CascadeType.PERSIST)
     Set<Equipement> equipements;
     @OneToMany(mappedBy = "vehicule")
     Set<Reservation> reservations;
+
 
 
 }

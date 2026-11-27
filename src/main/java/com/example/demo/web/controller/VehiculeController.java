@@ -2,6 +2,7 @@ package com.example.demo.web.controller;
 
 import com.example.demo.Services.IVehiculeSercices;
 import com.example.demo.Vehicule;
+import com.example.demo.web.dto.VehiculeDTO;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -39,5 +40,23 @@ public class VehiculeController {
     @GetMapping
     List<Vehicule> afficherVehicule(){
         return iVehiculeServices.getAll();
+    }
+    @PutMapping("{idVehicule}/{idAgence}")
+    Vehicule assignToAgence (@PathVariable Long idVehicule, @PathVariable Long idAgence)
+    {
+        return iVehiculeServices.affectationAgence(idVehicule,idAgence);
+    }
+    @PutMapping("unnassign/{idVehicule}/{idAgence}")
+    Vehicule unassignToAgence (@PathVariable Long idVehicule, @PathVariable Long idAgence)
+    {
+        return iVehiculeServices.unaffectationAgence(idVehicule,idAgence);
+    }
+    @PostMapping("/addVehiculeAndAssighToAgence/{idAgence}")
+    Vehicule addVehiculeAndAssighToAgence(@RequestBody Vehicule vehicule, @PathVariable Long idAgence){
+        return iVehiculeServices.addVehicueleAndAssignToAgence(vehicule,idAgence);
+    }
+    @GetMapping("/getDTO/{idVehicule}")
+    VehiculeDTO getVehiculeDTO(@PathVariable Long idVehicule){
+        return iVehiculeServices.getVehiculeDTO(idVehicule);
     }
 }
