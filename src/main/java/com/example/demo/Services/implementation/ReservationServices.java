@@ -1,5 +1,6 @@
 package com.example.demo.Services.implementation;
 
+import java.time.LocalDate;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
@@ -43,5 +44,10 @@ public class ReservationServices implements IReservationServices {
     @Override
     public List<Reservation> getAll() {
         return reservationRepository.findAll();
+    }
+
+    @Override
+    public List<Reservation> afficherReservationParDate(LocalDate date) {
+        return reservationRepository.afficherReservationParDate(date);
     }
 }

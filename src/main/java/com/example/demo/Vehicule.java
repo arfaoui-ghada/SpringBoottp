@@ -36,6 +36,8 @@ public class Vehicule {
     Set<Equipement> equipements;
     @OneToMany(mappedBy = "vehicule")
     Set<Reservation> reservations;
+    @OneToMany(mappedBy = "vehicule")
+    Set<Maintenance> maintenance;
 
 
 

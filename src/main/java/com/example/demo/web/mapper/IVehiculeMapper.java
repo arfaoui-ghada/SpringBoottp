@@ -12,4 +12,5 @@ public interface IVehiculeMapper {
     @Mapping(source = "tarifJournal", target = "tarifJournal")
     @Mapping(source = "agence.nom", target = "nomAgence")
     VehiculeDTO toDTO(Vehicule vehicule);
+    VehiculeDTO addVehicule(Vehicule vehicule);
 }
