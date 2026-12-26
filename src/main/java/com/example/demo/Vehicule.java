@@ -19,12 +19,11 @@ import java.util.Set;
 
 public class Vehicule {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)//auto increment
     private Long idVehicule;
     private String immatriculation ;
     private String marque ;
     private String modele;
-    @Enumerated(value = EnumType.STRING)
     private CategorieVehicule categorie ;
     @Enumerated(value = EnumType.STRING)
     private StatutVehicule statut;
